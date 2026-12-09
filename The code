@@ -13,7 +13,7 @@ Sec3:=Sections(O3);
 O4:=LinearSystem(PP,4);
 Sec4:=Sections(O4);
 
-//We define the points Pi from Definition 2.3. We blow up P2 in these points to get the Del Pezzo surface S from the article. For convenience we define P9:=[-1:0:1].
+//We define the points Pi from Definition 2.4. We blow up P2 in these points to get the Del Pezzo surface S from the article. For convenience we define P9:=[-1:0:1].
 P1:=[1,0,1];
 P2:=[9,0,41];
 P3:=[13,-60,57];
