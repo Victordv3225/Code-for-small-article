@@ -1,5 +1,5 @@
-//We give code which supports the proofs of Lemma 2.4, Lemma 2.6 and Theorem 2.7 and the nescessary code is also given in this order (2.4->2.6->2.7).
-
+//We give code which supports the proofs of Lemma 2.5, Lemma 2.7 and Theorem 2.8 and the nescessary code is also given in
+//this order (2.5->2.7->2.8).
 
 //The standard setup that we work with is the following.
 QQ:=Rationals();
@@ -39,7 +39,7 @@ function DeterminantforLine(i,j,k)
 end function;
 
 //The following function maps distinct i,j,k to the 6x6 matrix with rows the monomials of degree 2 in x,y,z evaluated in Pn, where n not in {i,j,k} indexes the columns.
-//This matrix appears in the second paragraph of the proof of Lemma 2.4.
+//This matrix appears in the second paragraph of the proof of Lemma 2.5.
 function MatrixforQuadric(i,j,k)
   if i eq j or j eq k then
     return "fail";
@@ -80,12 +80,12 @@ function DeterminantforCubic(i,j)
   return Determinant(MatrixforCubic(i,j));
 end function;
 
-//The following three lines verify that P1,...,P8 lie in general position, which was claimed in Lemma 2.4.
+//The following three lines verify that P1,...,P8 lie in general position, which was claimed in Lemma 2.5.
 &and[DeterminantforLine(i,j,k) ne 0 : i in [1..j-1], j in [1..k-1], k in [3..8]];
 &and[DeterminantforQuadric(i,j,9) ne 0 : i in [1..j-1], j in [2..8]];
 &and[DeterminantforCubic(i,9) ne 0 : i in [1..8]];
 
-//We are now going to work towards exhibiting the curves from Lemma 2.6.
+//We are now going to work towards exhibiting the curves from Lemma 2.7.
 //The following function maps i,j,k to the 15x15 matrix whose first 6 rows are the 15 degree 4 monomials in x,y,z
 //  evaluated in Pn for n not in {i,j,k}. The last 9 rows are given by all of the 15 derivatives of the degree 4 monomials
 // evaluated in Pn for i in (i,j,k) (so one Pn per row and the derivatives w.r.t. one variable w in {x,y,z} per row).
@@ -152,7 +152,7 @@ function Quartic(i,j,k)
 	return f;
 end function;
 
-//We can now list the curves from Lemma 2.6.
+//We can now list the curves from Lemma 2.7.
 //Note that Magma not giving "fail" as output implies that the curves pass through P9=[-1:0:1].
 //The lines are given by:
 Line(1,2,9);
@@ -166,14 +166,14 @@ Quadric(2,4,8);
 Quartic(1,7,8);
 Quartic(2,3,6);
 
-//We move on to the code that supports the proof of Theorem 2.7.
+//We move on to the code that supports the proof of Theorem 2.8.
 //Magma calculates the basepoint A of the linear system L:=|3H-sum_{i=1}^{8} Pi|.
 L:=LinearSystem(O3,[PP!(P[i]) : i in [1..8]]);
 AA:=BaseScheme(L);
 A:=RationalPoints(AA)[1];
 
 //We can now calculate the unique curve C in L that also contains P9=[-1:0:1].
-//This curve C is also exhibited in the proof of Theorem 2.7.
+//This curve C is also exhibited in the proof of Theorem 2.8.
 LP9:=LinearSystem(L,PP!(P9));
 f:=Sections(LP9)[1];
 lcmD:=LeastCommonMultiple([Denominator(c) : c in Coefficients(f)]);
